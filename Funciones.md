@@ -46,7 +46,8 @@ disposición con un clic.
 
 ## Favoritos
 
-- **Agregar o quitar** la carpeta actual con la estrella de la barra de dirección o `Ctrl+D` (`⌘D`).
+- **Agregar o quitar** la carpeta actual con la estrella de la barra de dirección o `Ctrl+Shift+D`
+  (`⇧⌘D`). `Ctrl+D` (`⌘D`) ahora es [Duplicar](#duplicar).
 - **Barra de favoritos** debajo de la dirección; se muestra u oculta con `Ctrl+Shift+B` (`⇧⌘B`).
 - **Carpetas de favoritos** (como los marcadores de un navegador): creálas desde el menú contextual de la
   barra y arrastrá favoritos adentro. Arrastrar también los reordena.
@@ -67,6 +68,8 @@ En las versiones con árbol (las publicadas lo traen; en la paleta figura como e
 - **El árbol sigue al panel**: despliega y muestra la carpeta del panel activo cuando cambia. Se apaga
   con el switch de la rueda dentada o con `arbol_sigue_panel` en `config.toml`.
 - En Windows, «Anclar a Acceso rápido» / «Desanclar de Acceso rápido» en el menú del fondo de la carpeta.
+- Los discos que se pueden expulsar muestran un **⏏** (ver [Expulsar discos](#expulsar-discos)), y al final
+  está **Red**, con los servidores favoritos y conectados (ver [Red](#red)).
 
 ## Búsqueda
 
@@ -180,17 +183,190 @@ En las versiones con árbol (las publicadas lo traen; en la paleta figura como e
 ## Archivos
 
 - **Copiar, cortar, pegar, deshacer** con los atajos de siempre, arrastrando entre paneles o desde y hacia
-  otras aplicaciones. En Windows se usan el progreso y los conflictos del Explorador; en macOS las copias
-  usan el clonado de APFS.
+  otras aplicaciones. Copiar y mover entre carpetas del disco usa la [ventana de copia](#ventana-de-copia)
+  de xdir, igual en Windows y en macOS (en macOS sigue clonando en APFS). Pegar en la misma carpeta hace
+  una copia «nombre copia», como Duplicar.
 - **Carpeta nueva** (`Ctrl+Shift+N` / `⇧⌘N`, o el botón del pie del panel) y **Archivo de texto nuevo**
   (`Ctrl+Alt+N` / `⌥⌘N`): se crean y queda abierto el renombrado. Se deshacen con `Ctrl+Z` (`⌘Z`).
-- **Renombrar** en línea con `F2`.
-- **Papelera** (`Supr` / `⌘⌫`) y **eliminar definitivamente** (`Shift+Supr` / `⌥⌘⌫`).
-- **Propiedades** (`Alt+Enter`) en Windows, **Obtener información** (`⌘I`) en macOS: de la selección, o de
-  la carpeta si no hay nada seleccionado.
-- **Menú contextual**: en Windows, el del Explorador; xdir le suma «Vista rápida» y «Copiar como ruta de
-  acceso». En el fondo de la carpeta suma «Ver», «Ordenar por», «Agrupar por», «Actualizar», «Pegar» y
-  «Deshacer».
+- **Renombrar** en línea con `F2`. Con varios seleccionados, `F2` abre [Renombrar varios](#renombrar-varios).
+- **Papelera** (`Supr` / `⌘⌫`) y **eliminar definitivamente** (`Shift+Supr` / `⌥⌘⌫`). Lo que está en la
+  Papelera se puede [devolver](#devolver-desde-la-papelera).
+- **Propiedades** (`Alt+Enter`) en Windows y Linux, **Obtener información** (`⌘I`) en macOS: abre el
+  [panel de información](#panel-de-información) de la selección, o de la carpeta si no hay nada
+  seleccionado.
+- **Menú contextual**: en Windows, el del Explorador; xdir le suma «Vista rápida», «Copiar como ruta de
+  acceso» y sus acciones (Duplicar, Comprimir, Extraer, Crear acceso directo, Mostrar el original, Carpeta
+  nueva con la selección, Renombrar N elementos…, Expulsar). En el fondo de la carpeta suma «Ver»,
+  «Ordenar por», «Agrupar por», «Actualizar», «Pegar» y «Deshacer».
+
+## Duplicar
+
+- `Ctrl+D` (`⌘D`), «Duplicar» del clic derecho o la paleta: crea al lado de cada seleccionado «nombre
+  copia» (antes de la extensión: «informe copia.pdf»); si ya existe, «nombre copia 2», «copia 3»… Igual
+  en Windows y en macOS. Las carpetas se copian enteras.
+- Al terminar quedan seleccionadas las copias. Un `Ctrl+Z` las saca.
+
+## Carpeta nueva con la selección
+
+- `Ctrl+Shift+Alt+N` (`⌃⌘N`, como el Finder), «Carpeta nueva con la selección» del clic derecho (con dos o
+  más seleccionados) o la paleta. En los teclados español y latinoamericano `Ctrl+Alt` es `AltGr`.
+- Crea «Carpeta nueva con N elementos» (« 2» si ya existe), mueve ahí la selección y deja abierto el
+  renombrado. Un `Ctrl+Z` devuelve todo a su lugar.
+
+## Ventana de copia
+
+Copiar, mover, pegar, arrastrar, duplicar, comprimir, extraer y devolver de la Papelera pasan por una
+ventana propia de xdir (una ventana aparte, que no traba el resto: se sigue trabajando mientras copia).
+
+- **Aparece si la operación tarda más de un segundo** (o antes, si hay un conflicto o un error); lo rápido
+  no muestra nada. Cuando la cola termina sin errores se cierra sola. «Mostrar operaciones» en la paleta la
+  vuelve a abrir.
+- **La cola**: cada operación con su barra, porcentaje, velocidad, tiempo restante y el archivo actual, y
+  **un gráfico de la velocidad** de la copia en curso. **Pausa** / **Reanudar** y **Cancelar** en cada
+  una. Las que usan el mismo disco que otra en curso esperan «En cola»; las de discos distintos corren a la
+  vez.
+- **Conflictos**: si algo ya existe en el destino, la operación espera y muestra los dos (tamaño y fecha)
+  con **Reemplazar**, **Conservar ambos** (agrega « 2», « 3»… antes de la extensión: «informe 2.pdf»),
+  **Omitir** y, en carpetas, **Combinar** (entra y decide archivo por archivo). «Hacer esto con todos»
+  aplica la elección a los conflictos que quedan.
+- **Nada se pierde**: «Reemplazar» escribe primero en un temporal y recién al terminar bien pone el nuevo
+  en lugar del viejo; lo reemplazado va a la Papelera (así `Ctrl+Z` lo devuelve). Cancelar borra solo el
+  archivo a medio copiar. Mover a otro disco copia, comprueba y recién ahí borra el original.
+- **Errores**: un archivo en uso, sin permiso o que desapareció no corta la operación; al final dice
+  «Terminó con N errores», con la lista y **Reintentar** (solo esos). Si no hay espacio, la operación no
+  empieza y avisa cuánto falta.
+- Cada operación se deshace con un solo `Ctrl+Z` (`⌘Z`).
+- Si cerrás xdir con operaciones en curso, pregunta si las cancelás.
+- Borrar y mandar a la Papelera no pasan por esta ventana. Las copias desde o hacia carpetas virtuales
+  (teléfonos, la Red del Explorador) siguen con el sistema.
+
+## Renombrar varios
+
+- `F2` con varios seleccionados, «Renombrar N elementos…» del clic derecho o «Renombrar varios…» en la
+  paleta. Se abre un panel a la derecha y la lista muestra al lado de cada nombre el nuevo mientras
+  escribís.
+- Modos, como el Finder: **Reemplazar texto** (buscar y reemplazar con), **Agregar texto** (antes o
+  después del nombre) y **Formato** (nombre y número, nombre y contador con ceros, o nombre y fecha de
+  modificación; con el texto base y el número inicial). Se numera en el orden de la lista.
+- La extensión no se toca. Los choques (dos nombres iguales, un nombre que ya existe, vacíos o con
+  caracteres no válidos) se marcan en rojo en la fila y «Renombrar» queda apagado hasta corregirlos.
+- «Renombrar» aplica todo junto (aunque los nombres se crucen) y un solo `Ctrl+Z` lo deshace. «Cancelar»
+  o `Esc` vuelven a la lista normal.
+
+## Comprimir y extraer
+
+- **Comprimir** (clic derecho o paleta): un elemento da «nombre.zip»; varios, «Archivo.zip» (« 2» si ya
+  existe). Al terminar queda seleccionado el zip.
+- **Extraer aquí** pone el contenido en la carpeta del archivo; **Extraer en una carpeta** (en el menú,
+  «Extraer en "nombre"») crea la carpeta con el nombre del archivo (« 2» si existe). Si el archivo trae una
+  sola carpeta arriba de todo, no queda repetida («Viaje/Viaje»). `__MACOSX` no se extrae.
+- Formatos: `.zip` en todos los sistemas; `.tar.gz` y `.tgz` también en macOS y Linux.
+- El avance, la pausa, cancelar, los conflictos y los errores son los de la [ventana de copia](#ventana-de-copia).
+- Si el contenido es muy grande (más de 10 GB, más de 100 veces lo que ocupa el archivo o más de 100.000
+  elementos), pregunta antes de extraer.
+- Zips con contraseña: xdir no la pide; ofrece «¿Abrir con el sistema?».
+- Lo extraído hereda la **marca de descargado** del archivo: en Windows la marca de la web (SmartScreen y
+  la Vista protegida siguen avisando); en macOS la cuarentena (Gatekeeper sigue pidiendo permiso).
+
+## Navegar dentro de archivos comprimidos
+
+- **Doble clic** (o `Enter`) en un `.zip` (o `.tar.gz` / `.tgz` en macOS y Linux) lo abre como una carpeta
+  en el mismo panel: la barra muestra `Descargas › fotos.zip › 2024`, y andan subir, Atrás y Adelante,
+  pestaña nueva, la búsqueda del panel y la sesión. Con `Alt` (`⌥`) + doble clic se abre con el programa
+  del sistema, como antes.
+- Las columnas son Nombre, Tamaño, **Tamaño comprimido** y Fecha de modificación. Todas las carpetas de
+  adentro de comprimidos comparten una misma vista.
+- **Abrir** un archivo de adentro lo extrae solo a él a una carpeta temporal de xdir y lo abre con su
+  programa; la vista previa, la Galería y la vista rápida usan esa misma extracción. Las temporales se
+  borran al cerrar xdir. Lo que edites ahí en otro programa no vuelve al zip.
+- Un zip dentro de otro también se puede abrir y recorrer.
+- **Sacar cosas**: copiá (`Ctrl+C` / `⌘C`) y pegá en otro panel, o arrastrá a otro panel de xdir; se extrae
+  con la [ventana de copia](#ventana-de-copia) y sus conflictos. «Extraer aquí» y «Extraer en…» siguen en
+  el clic derecho. Lo extraído hereda la marca de descargado del archivo, como al extraer.
+- **Solo lectura**: adentro no se puede borrar, renombrar, cortar, pegar, crear carpetas ni archivos,
+  duplicar ni comprimir. Esas entradas del menú aparecen apagadas y por atajo avisa «El contenido de un
+  archivo comprimido es solo de lectura».
+- Un zip con contraseña o dañado no se abre adentro: ofrece «¿Abrir con el sistema?». Los enlaces de
+  adentro se muestran pero no se siguen, y los nombres no válidos se ven pero no se abren ni se copian.
+
+## Accesos directos
+
+- **Crear acceso directo** (clic derecho o paleta), en la misma carpeta: en Windows un `.lnk` («nombre -
+  Acceso directo»), en macOS un alias («nombre alias»), en Linux un enlace («Enlace a nombre»). Queda con
+  el renombrado abierto; `Ctrl+Z` lo saca.
+- **Mostrar el original** (en el clic derecho de un acceso directo, alias o enlace, y en la paleta): abre
+  su carpeta en el panel con el original seleccionado, o avisa si ya no existe.
+
+## Devolver desde la Papelera
+
+- **Devolver** en el clic derecho de lo que está en la Papelera, en la paleta y como botón cuando el panel
+  muestra la Papelera. Cada elemento vuelve a su carpeta original (si ya no existe, se crea); si ahí ya hay
+  algo con ese nombre, conflicto de la [ventana de copia](#ventana-de-copia).
+- En la Papelera de la Mac, `⌘⌫` y `⌦` devuelven, como en el Finder.
+- En macOS se usa el lugar que guarda el Finder (y el que anota xdir de lo que manda él); si no se sabe de
+  dónde vino, «Devolver» queda apagado.
+
+## Expulsar discos
+
+- Los discos extraíbles, externos, lectoras e imágenes montadas tienen un botón **⏏** en «Este equipo» y en
+  el árbol, y «Expulsar» en el clic derecho y en la paleta (sobre el disco enfocado o el de la carpeta del
+  panel). En macOS también las carpetas de red.
+- Antes de expulsar, xdir suelta lo suyo en ese disco y las pestañas que estaban ahí pasan a «Este equipo».
+  Si hay copias sobre el disco, pregunta si se cancelan.
+- Al terminar: «Se puede quitar "USB (E:)" con seguridad». Si está ocupado, dice qué programa lo usa
+  (cuando el sistema lo informa) con «Reintentar».
+
+## Panel de información
+
+- `Alt+Enter` (`⌘I`), o «Propiedades» / «Obtener información» del clic derecho, abre el panel
+  **Información** a la derecha de los paneles (en el lugar de la vista previa). Muestra lo seleccionado en
+  el panel activo, o la carpeta si no hay nada; en «Este equipo», el disco. Se cierra con su botón o con el
+  mismo atajo.
+- Secciones que se pliegan (y se recuerda cuáles abriste):
+  - **Encabezado**: imagen, nombre, tipo, tamaño y fecha.
+  - **Etiquetas**: ver, agregar y quitar (en macOS las del Finder; en Windows las palabras clave, en los
+    formatos que las admiten).
+  - **General**: tipo, tamaño exacto y en disco, ubicación (clic para ir), fechas; en carpetas, el tamaño y
+    la cantidad de elementos (se calcula aparte); en discos, capacidad, libre y formato. Casillas
+    **Oculto** y **Solo lectura** en Windows, **Bloqueado** y **Oculto** en macOS.
+  - **Más información**: dimensiones, duración, autores, artista, álbum y la última apertura.
+  - **Nombre y extensión**: renombrar desde acá; en macOS, «Ocultar la extensión».
+  - **Comentarios**: editables (los del Finder en macOS; la propiedad «Comentarios» en Windows).
+  - **Abrir con**: la app de ahora y las que pueden abrirlo. En macOS elegir una la deja para ese archivo
+    y «Cambiar todos…» para el tipo; en Windows elegir una lo abre esa vez y «Cambiar todos…» abre el
+    diálogo «Abrir con» del sistema.
+  - **Compartir y permisos**: dueño, grupo y todos; editables en macOS (con «Aplicar a los elementos
+    incluidos» en carpetas), solo para ver en Windows.
+- Con varios seleccionados: cuántos, el tamaño total y las casillas para todos.
+- **«Más en el sistema…»** abre la ventana de Propiedades del Explorador o la de información del Finder.
+- No baja archivos que están solo en la nube: lo que haría falta leer se muestra vacío.
+
+## Red
+
+- **Conectar a un servidor…** (`Ctrl+K` / `⌘K`, la paleta o el clic derecho en «Red» del árbol y en el
+  fondo de «Este equipo»): escribí la dirección (`smb://servidor/recurso` o `\\servidor\recurso`;
+  también `afp://` en macOS) y «Conectar» (o `Enter`). Un nombre suelto (`nas`) se toma como `smb://nas`.
+  Lo conectado se abre en una pestaña nueva.
+- Abajo están los **favoritos** (la estrella del campo agrega o quita la dirección) y los **recientes**
+  (las últimas 10). Un clic pone la dirección en el campo, doble clic conecta.
+- **Las contraseñas las pide y las guarda el sistema** (Llavero en macOS, Administrador de credenciales en
+  Windows); xdir no guarda ninguna.
+- Escribir `smb://…` o `\\…` en la barra de dirección también conecta.
+- **Red en el árbol**: favoritos, lo conectado ahora (con ⏏) y las máquinas que anuncia la red local (en
+  Windows, las de la Red del Explorador; en macOS, las de Bonjour, que la primera vez piden permiso de «Red
+  local»). Clic derecho: «Conectar a un servidor…», «Desconectar», agregar o quitar de favoritos y «Copiar
+  la dirección».
+- **Desconectar** con el ⏏, «Desconectar» o «Expulsar»: como expulsar un disco (pregunta si hay copias
+  sobre esa conexión). Si algo lo está usando, ofrece «Reintentar» y, si el sistema lo permite,
+  «Desconectar igual».
+- **Unidades de red (solo Windows)**: «Conectar unidad de red…» (letra, carpeta, «Conectar de nuevo al
+  iniciar sesión» y «Conectar con otras credenciales», como el Explorador) y «Desconectar unidad de
+  red…», en la paleta y en el clic derecho de «Este equipo» y de «Red». Las unidades de red siguen
+  también en «Este equipo».
+- **Una carpeta de red lenta no traba la ventana**: si tarda, la lista muestra «Conectando con "nas"…» y,
+  a los 20 segundos, «"nas" no responde» con «Reintentar» y «Cerrar la pestaña». Mientras tanto se puede
+  seguir usando todo lo demás. Si el servidor no avisa los cambios, `F5` recarga.
+- Favoritos y recientes se editan en Configuración ▸ Red (ver [[Configuración|Configuracion]]).
 
 ## Copiar rutas
 
@@ -214,7 +390,15 @@ En las versiones con árbol (las publicadas lo traen; en la paleta figura como e
 - **Mostrar extensiones** y **Mostrar archivos ocultos**: switches de la rueda dentada (los ocultos también
   con `Ctrl+H` / `⇧⌘.`).
 
-Todo lo de la rueda dentada y `config.toml` está en [[Configuración|Configuracion]].
+## Configuración
+
+- **La pestaña Configuración** (`Ctrl+,` / `⌘,`, «Más opciones…» de la rueda dentada o la paleta) tiene
+  todo lo que se puede ajustar, con buscador: Apariencia, Lista y vistas, Árbol, Vista previa, Atajos de
+  teclado, Red, xtree y Avanzado. Es una pestaña más: se cierra, se arrastra a otro panel y hay una sola.
+- Los atajos se cambian ahí mismo apretando la combinación nueva (ver
+  [[Atajos de teclado|Atajos-de-teclado]]).
+
+Todo lo de la pestaña, la rueda dentada y `config.toml` está en [[Configuración|Configuracion]].
 
 ## Acerca de xdir
 
