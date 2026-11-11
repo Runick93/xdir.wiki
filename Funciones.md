@@ -400,7 +400,17 @@ ventana propia de xdir (una ventana aparte, que no traba el resto: se sigue trab
 
 Todo lo de la pestaña, la rueda dentada y `config.toml` está en [[Configuración|Configuracion]].
 
+## Novedades
+
+La pestaña **Novedades** muestra qué cambió en cada versión (el `CHANGELOG.md` del repo, el mismo
+texto que las notas de cada release). Se abre desde la rueda dentada (Novedades · Más opciones… ·
+Acerca de xdir), desde **Acerca de xdir**, desde la paleta (`novedades`) y en la Mac desde el menú xdir.
+No necesita internet: el texto viene con la app.
+
+La primera vez que abrís una versión nueva, la barra de estado muestra «xdir se actualizó a X · Ver
+novedades»; con un clic se abre la pestaña en esa versión.
+
 ## Acerca de xdir
 
-En la rueda dentada (o en el menú xdir de la Mac): la versión, el aviso de versión nueva para
-actualizar y un botón para reportar un problema.
+En la rueda dentada (o en el menú xdir de la Mac): la versión, un botón para ver las **Novedades** y
+otro para reportar un problema.

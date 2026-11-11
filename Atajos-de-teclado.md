@@ -170,6 +170,7 @@ paneles; las demás cierran xtree para que se vea el efecto.
 | Configuración: Atajos de teclado | — | — |
 | Mapa de uso de disco (xtree) | — | — |
 | Acerca de xdir (versión y reportar un problema) | — | — |
+| Novedades de xdir (la pestaña con el CHANGELOG) | — | — |
 
 En la Mac también están los de toda app: `⌘H` oculta xdir y `⌘Q` lo cierra.
 
@@ -206,7 +207,7 @@ Para escribir atajos en `config.toml` a mano: `identificador = "atajo"`.
 | Vistas | `mostrar_ocultos`, `modo_oscuro`, `vista_detalles`, `vista_iconos`, `vista_iconos_grandes`, `vista_miniaturas`, `vista_lista`, `vista_contenido`, `vista_galeria`, `ordenar_nombre`, `ordenar_modificado`, `ordenar_creado`, `ordenar_tipo`, `ordenar_extension`, `ordenar_tamano`, `agrupar_nombre`, `agrupar_modificado`, `agrupar_creado`, `agrupar_tipo`, `agrupar_tamano`, `agrupar_dimensiones`, `agrupar_duracion`, `no_agrupar`, `vista_en_todas`, `restablecer_vista`, `quitar_filtros`, `arbol` |
 | Vista previa y vista rápida | `vista_previa`, `vista_rapida` |
 | Red | `conectar_servidor`, `conectar_unidad_red`, `desconectar_unidad_red` |
-| Otros | `paleta`, `powershell`, `cmd`, `abrir_configuracion`, `configuracion`, `configuracion_atajos`, `xtree`, `acerca_de` |
+| Otros | `paleta`, `powershell`, `cmd`, `abrir_configuracion`, `configuracion`, `configuracion_atajos`, `xtree`, `acerca_de`, `novedades` |
 
 ## Teclas fijas
 
