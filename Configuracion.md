@@ -85,7 +85,7 @@ líneas con error y claves que no conoce quedan como estaban. Lo que escribe la 
 - `[atajos]`: la línea del comando que cambiaste, con la lista completa de sus atajos (`id = ""` si le
   quitaste todos); al reasignar, también la del comando que perdió la tecla. Restablecer un comando borra
   su línea, y «Restablecer todos» borra todas las líneas activas de `[atajos]` (los comentarios quedan).
-- `[opciones]`: `animaciones`, `xtree_por_tipo` y `xtree_abrir`. Volver al valor de fábrica borra la línea.
+- `[opciones]`: `animaciones`, `xtree_por_tipo`, `xtree_abrir` y `xtree_analizar_al_abrir`. Volver al valor de fábrica borra la línea.
 - Si un ejemplo comentado de la plantilla (`# clave = …`) está en la sección, la línea nueva va justo
   debajo; si no, al final de la sección.
 
@@ -165,6 +165,7 @@ Los de fábrica, que se usan cuando ninguna regla tuya coincide:
 | `arbol_sigue_panel` | `true` o `false` | `true` | El árbol de carpetas despliega y muestra la carpeta del panel activo. Si alguna vez tocaste el switch «El árbol sigue al panel» (rueda dentada o Configuración ▸ Árbol), manda el switch hasta que elijas «Volver a lo de config.toml» |
 | `xtree_por_tipo` | `true` o `false` | `false` | xtree arranca coloreando el mapa por tipo de archivo (como la tecla `T`) |
 | `xtree_abrir` | `"sistema"`, `"panel"` o `"ultimo"` | `"panel"` | Qué analiza xtree al abrirse: el disco del sistema, la carpeta del panel activo o lo último que analizó |
+| `xtree_analizar_al_abrir` | `true` o `false` | `false` | xtree analiza apenas se abre (apagado: espera a que toques Analizar o `F5`) |
 
 ```toml
 [opciones]

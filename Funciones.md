@@ -17,8 +17,11 @@ escribiendo en la paleta de comandos (`Ctrl+Shift+P` / `⇧⌘P`).
   subcarpeta. Clic en la barra (o `Ctrl+L` / `⌘L`) para escribir una ruta, con sugerencias mientras escribís.
 - **Historial de Atrás y Adelante**: clic derecho en el botón Atrás o Adelante muestra hasta 15 carpetas
   de esa pestaña; elegí una para ir directo.
-- **Barra de estado**: muestra cuántos elementos hay y, con algo seleccionado, cuántos y cuánto pesan
-  (las carpetas no suman). Indica «(filtrado)» cuando hay filtros por columna.
+- **Barra de estado**: muestra cuántos elementos hay y, con algo seleccionado, cuántos y cuánto pesan.
+  Si elegiste carpetas, primero dice «calculando…» y después el total con todo su contenido, sin trabar
+  la ventana. No cruza a otros discos, enlaces ni archivos solo en la nube: si dejó algo afuera, el total
+  dice «al menos». En carpetas de red no calcula solo: tocá «calcular tamaño». Si algo cambia varios niveles
+  adentro de una carpeta elegida, `F5` actualiza el total. Indica «(filtrado)» cuando hay filtros por columna.
 
 ## Pestañas
 
@@ -65,7 +68,8 @@ En las versiones con árbol (las publicadas lo traen; en la paleta figura como e
   del usuario, las unidades y, en Windows, el **Acceso rápido** del Explorador (se puede plegar).
 - **Fijarlo o soltarlo** con su botón: fijo queda al lado de los paneles; suelto queda una franja con los
   íconos que se expande al pasar el mouse. El ancho se cambia arrastrando el borde.
-- **El árbol sigue al panel**: despliega y muestra la carpeta del panel activo cuando cambia. Se apaga
+- **El árbol sigue al panel**: despliega y muestra la carpeta del panel activo cuando cambia, también
+  si llegaste desde un favorito o el Acceso rápido (despliega su ubicación real, bajo su disco). Se apaga
   con el switch de la rueda dentada o con `arbol_sigue_panel` en `config.toml`.
 - En Windows, «Anclar a Acceso rápido» / «Desanclar de Acceso rápido» en el menú del fondo de la carpeta.
 - Los discos que se pueden expulsar muestran un **⏏** (ver [Expulsar discos](#expulsar-discos)), y al final
@@ -167,7 +171,10 @@ En las versiones con árbol (las publicadas lo traen; en la paleta figura como e
 ## xtree: mapa de uso de disco
 
 - Se abre con el botón «xtree» de la barra de estado, la entrada «xtree» del árbol o el comando
-  «Mapa de uso de disco (xtree)». Analiza la carpeta del panel activo (o un disco que elijas arriba).
+  «Mapa de uso de disco (xtree)». De fábrica no analiza al abrirse: elegí arriba el disco o la carpeta
+  (de entrada, la del panel activo) y tocá **Analizar** o `F5`. Para que analice solo, encendé «Analizar al
+  abrir xtree» en Configuración ▸ xtree.
+- **← xdir** (arriba a la izquierda) o `Esc` vuelven a los paneles.
 - Muestra lo más pesado de la carpeta en una tabla y en un mapa. Clic selecciona, doble clic entra,
   clic derecho o `Retroceso` suben, `T` cambia los colores (por tipo o por posición) y `F5` vuelve a analizar.
 - La tarjeta del elemento elegido tiene «Abrir en el panel» (una carpeta se abre; un archivo, su
@@ -187,7 +194,7 @@ En las versiones con árbol (las publicadas lo traen; en la paleta figura como e
   de xdir, igual en Windows y en macOS (en macOS sigue clonando en APFS). Pegar en la misma carpeta hace
   una copia «nombre copia», como Duplicar.
 - **Carpeta nueva** (`Ctrl+Shift+N` / `⇧⌘N`, o el botón del pie del panel) y **Archivo de texto nuevo**
-  (`Ctrl+Alt+N` / `⌥⌘N`): se crean y queda abierto el renombrado. Se deshacen con `Ctrl+Z` (`⌘Z`).
+  (`Ctrl+Alt+N` / `⌥⌘N`), también desde el clic derecho en el espacio vacío de la carpeta en la Mac: se crean y queda abierto el renombrado. Se deshacen con `Ctrl+Z` (`⌘Z`).
 - **Renombrar** en línea con `F2`. Con varios seleccionados, `F2` abre [Renombrar varios](#renombrar-varios).
 - **Papelera** (`Supr` / `⌘⌫`) y **eliminar definitivamente** (`Shift+Supr` / `⌥⌘⌫`). Lo que está en la
   Papelera se puede [devolver](#devolver-desde-la-papelera).
