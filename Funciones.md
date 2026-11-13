@@ -72,8 +72,28 @@ En las versiones con árbol (las publicadas lo traen; en la paleta figura como e
   si llegaste desde un favorito o el Acceso rápido (despliega su ubicación real, bajo su disco). Se apaga
   con el switch de la rueda dentada o con `arbol_sigue_panel` en `config.toml`.
 - En Windows, «Anclar a Acceso rápido» / «Desanclar de Acceso rápido» en el menú del fondo de la carpeta.
+- **Soltar archivos en una carpeta del árbol**: arrastrá archivos o carpetas, desde un panel de xdir o
+  desde el Finder o el Explorador, y soltalos sobre una carpeta del árbol (Acceso rápido, favoritos,
+  carpetas del usuario, discos, subcarpetas y conexiones de red ya conectadas). Ver
+  [Soltar en el árbol](#soltar-en-el-árbol).
 - Los discos que se pueden expulsar muestran un **⏏** (ver [Expulsar discos](#expulsar-discos)), y al final
   está **Red**, con los servidores favoritos y conectados (ver [Red](#red)).
+
+### Soltar en el árbol
+
+- La carpeta de destino se resalta mientras arrastrás encima, igual que al soltar en una carpeta de la lista.
+- **Las mismas reglas que en la lista**: mueve si es en el mismo disco y copia si es a otro; `Ctrl` (Mac: `⌥`)
+  y `Shift` (Mac: `⌘`) cambian entre copiar y mover. Pasa por la [ventana de copia](#ventana-de-copia), con
+  sus conflictos, y se deshace con `Ctrl+Z` (`⌘Z`).
+- **Carpetas que se abren al arrastrar**: si el puntero se queda un momento (menos de un segundo) sobre una
+  carpeta plegada, se despliega; así llegás a una subcarpeta sin soltar. Si lo llevás al borde de arriba o de
+  abajo del árbol, se desplaza.
+- **No acepta** (el puntero queda con el gesto de prohibido): Este equipo, **Red** y sus equipos o favoritos
+  sin conectar, la Papelera, lo que no es una carpeta, el interior de un archivo comprimido, ni soltar una
+  carpeta en sí misma o en una de sus subcarpetas.
+- Pasar el puntero por encima no lee el disco ni le pregunta nada al servidor, así que no se traba la
+  ventana aunque haya una conexión de red lenta.
+- Arrastrar una carpeta del árbol hacia un panel sigue como antes.
 
 ## Búsqueda
 
@@ -176,12 +196,30 @@ En las versiones con árbol (las publicadas lo traen; en la paleta figura como e
   abrir xtree» en Configuración ▸ xtree.
 - **← xdir** (arriba a la izquierda) o `Esc` vuelven a los paneles.
 - Muestra lo más pesado de la carpeta en una tabla y en un mapa. Clic selecciona, doble clic entra,
-  clic derecho o `Retroceso` suben, `T` cambia los colores (por tipo o por posición) y `F5` vuelve a analizar.
+  clic derecho o `Retroceso` suben y `F5` vuelve a analizar.
+- **Colores**: el botón «Colores» de la barra (o `Ctrl+T` / `⌘T`) alterna entre colorear el mapa por carpeta
+  (por posición) o por tipo de archivo. Antes era la tecla `T`: ahora esa letra salta a una carpeta (ver
+  abajo). La opción «Colorear el mapa por tipo de archivo al abrir» de Configuración ▸ xtree lo deja
+  elegido desde el arranque.
+- **Saltar por letra**: con la tabla enfocada, escribí las primeras letras de un nombre y va a la primera
+  fila del nivel actual que empieza así (sin distinguir mayúsculas ni acentos). Las letras seguidas dentro
+  de un segundo se juntan («te» va a «temp»); repetir la misma letra pasa a la siguiente que empieza igual,
+  como en la lista de archivos.
+- **Buscar en xtree**: `Ctrl+F` (`⌘F`) o la lupa de la barra abren una caja arriba que busca por nombre en
+  **todo lo analizado**, no solo en el nivel que ves, y sin leer el disco: usa lo que xtree ya tiene en
+  memoria. Busca mientras escribís y, si todavía está analizando, en lo que ya se leyó.
+  - Los resultados salen en una lista bajo la caja con el nombre, la ruta (relativa a lo analizado) y el
+    tamaño; las carpetas primero y, dentro de cada tipo, las más pesadas primero. Muestra hasta 200 y dice
+    «y N más».
+  - `↑` `↓` se mueven, `Enter` entra en el mapa en esa carpeta (o en la carpeta del archivo, con el archivo
+    marcado) y `Esc` cierra la búsqueda; un segundo `Esc` vuelve a xdir.
+  - Con muchos millones de elementos busca en un hilo aparte, así que la ventana no se traba, y se
+    cancela si seguís escribiendo.
 - La tarjeta del elemento elegido tiene «Abrir en el panel» (una carpeta se abre; un archivo, su
   carpeta con el archivo enfocado), «Copiar ruta» y, en carpetas, «Explorar aquí» (entra en el mapa).
 - Mientras analiza muestra un cronómetro y, si es un disco entero, el porcentaje. Al terminar dice
   cuánto tardó.
-- Si faltaron permisos, `A` vuelve a analizar con permisos (administrador en Windows; en macOS, el ajuste
+- Si faltaron permisos, `Ctrl+Shift+A` (`⇧⌘A`) vuelve a analizar con permisos (administrador en Windows; en macOS, el ajuste
   de Acceso total al disco).
 - **Seguí trabajando mientras analiza**: cerrá la vista y el análisis sigue. El botón de la barra de
   estado (y la entrada del árbol) muestra el avance, un tilde verde al terminar o un aviso si hubo carpetas
@@ -201,6 +239,8 @@ En las versiones con árbol (las publicadas lo traen; en la paleta figura como e
 - **Propiedades** (`Alt+Enter`) en Windows y Linux, **Obtener información** (`⌘I`) en macOS: abre el
   [panel de información](#panel-de-información) de la selección, o de la carpeta si no hay nada
   seleccionado.
+- **Comparar contenido** (paleta o clic derecho, con dos archivos elegidos): ver
+  [Comparar archivos y suma de verificación](#comparar-archivos-y-suma-de-verificación).
 - **Menú contextual**: en Windows, el del Explorador; xdir le suma «Vista rápida», «Copiar como ruta de
   acceso» y sus acciones (Duplicar, Comprimir, Extraer, Crear acceso directo, Mostrar el original, Carpeta
   nueva con la selección, Renombrar N elementos…, Expulsar). En el fondo de la carpeta suma «Ver»,
@@ -344,9 +384,44 @@ ventana propia de xdir (una ventana aparte, que no traba el resto: se sigue trab
     diálogo «Abrir con» del sistema.
   - **Compartir y permisos**: dueño, grupo y todos; editables en macOS (con «Aplicar a los elementos
     incluidos» en carpetas), solo para ver en Windows.
+  - **Suma de verificación** (solo archivos, plegada de fábrica): SHA-256 o MD5, «Copiar» y «Comparar
+    con…» (ver [Comparar archivos y suma de verificación](#comparar-archivos-y-suma-de-verificación)).
 - Con varios seleccionados: cuántos, el tamaño total y las casillas para todos.
 - **«Más en el sistema…»** abre la ventana de Propiedades del Explorador o la de información del Finder.
 - No baja archivos que están solo en la nube: lo que haría falta leer se muestra vacío.
+
+## Comparar archivos y suma de verificación
+
+### Comparar contenido
+
+- Elegí **dos archivos** (no carpetas): uno en cada panel (el que está elegido en el panel activo y el del
+  otro panel) o los dos en el mismo panel. Después «Comparar contenido» desde la paleta o el clic derecho
+  (no trae atajo de fábrica; se le puede asignar uno, `comparar_contenido`). Con otra cosa elegida avisa que
+  hacen falta dos archivos.
+- Si los tamaños son distintos, responde «Distintos (tamaños distintos)» al instante, sin leer nada.
+- Si no, compara **byte a byte** en segundo plano, con barra de avance y **Cancelar**, y se detiene en el
+  primer byte distinto. El resultado dice **Iguales** o **Distintos** con la posición de ese byte. Si las
+  dos rutas son el mismo archivo (un enlace duro, otro camino al mismo lugar), dice «Es el mismo archivo».
+- El resultado aparece en un panel a la derecha, con el nombre, la carpeta y el tamaño de cada uno y, para
+  cada archivo, **Calcular SHA-256** (con «Copiar» cuando termina).
+- **Red y comprimidos**: sirve con archivos de carpetas de red (una conexión lenta pero viva no se corta; un
+  servidor que se cuelga avisa «no responde» sin trabar la ventana) y con archivos dentro de un comprimido
+  (se extraen antes a la carpeta temporal de xdir, con sus mismos límites). Expulsar un disco o desconectar
+  un servidor corta estos trabajos.
+- Nada de esto lee en el hilo de la ventana, así que podés seguir trabajando mientras compara.
+
+### Suma de verificación
+
+- En el [panel de información](#panel-de-información) de un archivo, la sección **Suma de verificación**
+  (plegada de fábrica): elegí **SHA-256** o **MD5** y tocá **Calcular**. Muestra la suma en hexadecimal y en
+  minúscula, con **Copiar**.
+- Se calcula en segundo plano, con avance y **Cancelar**; se corta solo al cambiar de archivo o cerrar el
+  panel. Con archivos en la red o dentro de comprimidos se comporta como al comparar.
+- **Comparar con…**: pegá la suma que publica la página de descarga y dice **Coincide** o **No coincide**.
+  Se ignoran los espacios y las mayúsculas, y entiende los formatos habituales: `hash  nombre`,
+  `SHA256 (archivo) = hash`, la tabla de `Get-FileHash`, `sha256:hash` y los archivos de sumas de varias
+  líneas (toma la del archivo). Detecta el algoritmo por el largo: 64 caracteres es SHA-256 y 32, MD5; si
+  todavía no calculaste esa suma, la calcula.
 
 ## Red
 

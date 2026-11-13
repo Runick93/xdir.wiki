@@ -24,7 +24,7 @@ están en [Identificadores](#identificadores).
 | Subir a la carpeta superior | `Alt+↑`, `Retroceso` | `⌘↑`, `⌫` |
 | Recargar | `F5` | `F5`, `⌘R` |
 | Escribir una ruta | `Ctrl+L`, `F4`, `Alt+D` | `⌘L`, `⇧⌘G`, `F4` |
-| Buscar en la carpeta y sus subcarpetas | `Ctrl+F` | `⌘F` |
+| Buscar en la carpeta y sus subcarpetas (dentro de xtree, buscar en lo analizado) | `Ctrl+F` | `⌘F` |
 | Ir a Este equipo | — | — |
 | Agregar o quitar de favoritos | `Ctrl+Shift+D` | `⇧⌘D` |
 | Mostrar u ocultar la barra de favoritos | `Ctrl+Shift+B` | `⇧⌘B` |
@@ -88,6 +88,7 @@ xdir. Si te pasa, asignales otra tecla desde Configuración ▸ Atajos de teclad
 | Expulsar | — | — |
 | Renombrar (con varios seleccionados: Renombrar varios) | `F2` | `F2` |
 | Renombrar varios… | — | — |
+| Comparar contenido (con dos archivos elegidos) | — | — |
 | Propiedades (Mac: «Obtener información») | `Alt+Enter` | `⌘I` |
 | Duplicar | `Ctrl+D` | `⌘D` |
 | Mostrar operaciones (la ventana de copia) | — | — |
@@ -139,13 +140,33 @@ a él (ahí el espacio es parte del nombre) o si el foco está en el encabezado 
 
 Con la vista de xtree abierta:
 
+| Acción | Windows y Linux | macOS |
+|---|---|---|
+| Colorear el mapa por carpeta o por tipo de archivo (el botón «Colores» de la barra) | `Ctrl+T` | `⌘T` |
+| Volver a analizar con permisos (administrador en Windows; en macOS abre el ajuste de Acceso total al disco). Solo si faltaron permisos | `Ctrl+Shift+A` | `⇧⌘A` |
+| Buscar por nombre en todo lo analizado (la lupa de la barra) | `Ctrl+F` | `⌘F` |
+
+Y estas teclas, que no se pueden cambiar:
+
 | Tecla | Qué hace |
 |---|---|
-| `T` | Colorear el mapa por tipo de archivo o por posición |
+| Letras | Saltar a la primera fila del nivel que empieza con lo escrito (ver abajo) |
 | `F5` | Volver a analizar |
 | `Retroceso` (Mac: `⌫`) o clic derecho | Subir a la carpeta superior |
-| `A` | Volver a analizar con permisos (administrador en Windows; en macOS abre el ajuste de Acceso total al disco). Solo si faltaron permisos |
-| `Esc` | Cerrar el menú de discos, o cerrar xtree |
+| `Esc` | Cerrar la búsqueda, el menú de discos o, si no hay nada abierto, xtree |
+
+- **Las letras ya no son atajos**: antes la `T` cambiaba los colores y la `A` volvía a analizar con permisos;
+  ahora esas acciones son `Ctrl+T` (`⌘T`) y `Ctrl+Shift+A` (`⇧⌘A`), y la `T` y la `A` saltan a la carpeta que
+  empieza así, como cualquier otra letra. Se pueden cambiar desde Configuración ▸ Atajos de teclado.
+- **Saltar por letra**: con la tabla enfocada, escribí las primeras letras de un nombre y va a la primera
+  fila del nivel actual que empieza así (sin distinguir mayúsculas ni acentos). Las letras seguidas dentro
+  de un segundo se juntan («te» va a «temp»); repetir la misma letra pasa a la siguiente que empieza igual.
+- **Buscar**: `Ctrl+F` (`⌘F`) o la lupa abren una caja que busca en todo lo analizado, no solo en el nivel
+  visible (ver [[xtree en Funciones|Funciones#xtree-mapa-de-uso-de-disco]]). `↑` `↓` se mueven por los
+  resultados, `Enter` entra en el mapa en esa carpeta y `Esc` cierra la búsqueda (un segundo `Esc` cierra
+  xtree).
+- `Ctrl+T` y `Ctrl+Shift+A` solo valen dentro de xtree: no chocan con «Pestaña nueva» ni con ningún
+  atajo de los paneles. Si le asignás a un comando de xtree una tecla que xtree ya usa, el editor avisa.
 
 Mientras xtree está abierto siguen andando la paleta de comandos y las acciones que no tocan los
 paneles; las demás cierran xtree para que se vea el efecto.
@@ -203,10 +224,11 @@ Para escribir atajos en `config.toml` a mano: `identificador = "atajo"`.
 | Navegación | `ir_a_carpeta`, `atras`, `adelante`, `subir`, `recargar`, `escribir_ruta`, `filtrar`, `este_equipo`, `favorito`, `barra_favoritos` |
 | Pestañas y paneles | `pestana_nueva`, `cerrar_pestana`, `reabrir_pestana`, `pestana_siguiente`, `pestana_anterior`, `grupo_siguiente`, `grupo_anterior`, `panel_siguiente`, `panel_anterior`, `panel_1` … `panel_4`, `layout_1`, `layout_2_lado_a_lado`, `layout_2_apilados`, `layout_3`, `layout_4`, `maximizar_panel`, `guardar_grupo`, `barra_grupos` |
 | Selección | `seleccionar_todo`, `invertir_seleccion`, `seleccionar_patron`, `deseleccionar_patron` |
-| Archivos | `copiar`, `cortar`, `pegar`, `copiar_rutas`, `deshacer`, `carpeta_nueva`, `archivo_texto_nuevo`, `carpeta_con_seleccion`, `papelera`, `eliminar`, `devolver`, `crear_acceso_directo`, `mostrar_original`, `comprimir`, `extraer_aqui`, `extraer_en`, `expulsar`, `renombrar`, `renombrar_varios`, `propiedades`, `duplicar`, `mostrar_operaciones` |
+| Archivos | `copiar`, `cortar`, `pegar`, `copiar_rutas`, `deshacer`, `carpeta_nueva`, `archivo_texto_nuevo`, `carpeta_con_seleccion`, `papelera`, `eliminar`, `devolver`, `crear_acceso_directo`, `mostrar_original`, `comprimir`, `extraer_aqui`, `extraer_en`, `expulsar`, `renombrar`, `renombrar_varios`, `comparar_contenido`, `propiedades`, `duplicar`, `mostrar_operaciones` |
 | Vistas | `mostrar_ocultos`, `modo_oscuro`, `vista_detalles`, `vista_iconos`, `vista_iconos_grandes`, `vista_miniaturas`, `vista_lista`, `vista_contenido`, `vista_galeria`, `ordenar_nombre`, `ordenar_modificado`, `ordenar_creado`, `ordenar_tipo`, `ordenar_extension`, `ordenar_tamano`, `agrupar_nombre`, `agrupar_modificado`, `agrupar_creado`, `agrupar_tipo`, `agrupar_tamano`, `agrupar_dimensiones`, `agrupar_duracion`, `no_agrupar`, `vista_en_todas`, `restablecer_vista`, `quitar_filtros`, `arbol` |
 | Vista previa y vista rápida | `vista_previa`, `vista_rapida` |
 | Red | `conectar_servidor`, `conectar_unidad_red`, `desconectar_unidad_red` |
+| xtree | `xtree_colores`, `xtree_permisos` |
 | Otros | `paleta`, `powershell`, `cmd`, `abrir_configuracion`, `configuracion`, `configuracion_atajos`, `xtree`, `acerca_de`, `novedades` |
 
 ## Teclas fijas

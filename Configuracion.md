@@ -163,7 +163,7 @@ Los de fábrica, que se usan cuando ninguna regla tuya coincide:
 |---|---|---|---|
 | `animaciones` | `true` o `false` | sin poner: sigue al sistema | Animaciones sutiles (scroll suave y transición al cambiar de layout). Sin la opción, xdir sigue a Windows (Accesibilidad → Efectos visuales → Mostrar animaciones) o a macOS («Reducir movimiento» las apaga). `true` o `false` lo fuerza |
 | `arbol_sigue_panel` | `true` o `false` | `true` | El árbol de carpetas despliega y muestra la carpeta del panel activo. Si alguna vez tocaste el switch «El árbol sigue al panel» (rueda dentada o Configuración ▸ Árbol), manda el switch hasta que elijas «Volver a lo de config.toml» |
-| `xtree_por_tipo` | `true` o `false` | `false` | xtree arranca coloreando el mapa por tipo de archivo (como la tecla `T`) |
+| `xtree_por_tipo` | `true` o `false` | `false` | xtree arranca coloreando el mapa por tipo de archivo (lo mismo que el botón «Colores» o `Ctrl+T` / `⌘T` dentro de xtree) |
 | `xtree_abrir` | `"sistema"`, `"panel"` o `"ultimo"` | `"panel"` | Qué analiza xtree al abrirse: el disco del sistema, la carpeta del panel activo o lo último que analizó |
 | `xtree_analizar_al_abrir` | `true` o `false` | `false` | xtree analiza apenas se abre (apagado: espera a que toques Analizar o `F5`) |
 
@@ -183,7 +183,7 @@ En la misma carpeta de configuración xdir guarda estos archivos. Se pueden borr
 | Archivo | Qué guarda |
 |---|---|
 | `config.toml` | Atajos, colores y opciones (esta página). Lo escribís vos o la pestaña Configuración (solo las líneas que cambiás) |
-| `sesion.toml` | Lo de la última vez: tamaño y posición de la ventana, layout y divisores, panel activo, las pestañas de cada panel, los switches de la rueda dentada, el color de acento y el modo, el árbol (visible, fijo, Acceso rápido plegado), la columna de vista previa (prendida y ancho), las secciones abiertas del panel de información y el grupo activo. Se reescribe al cerrar |
+| `sesion.toml` | Lo de la última vez: tamaño y posición de la ventana, layout y divisores, panel activo, las pestañas de cada panel, los switches de la rueda dentada, el color de acento y el modo, el árbol (visible, fijo, Acceso rápido plegado), la columna de vista previa (prendida y ancho), las secciones abiertas del panel de información (incluida la Suma de verificación, en `informacion_suma`) y el grupo activo. Se reescribe al cerrar |
 | `carpetas.toml` | La vista de cada carpeta (vista, orden, agrupación y grupos plegados, columnas con anchos y filtros) y la vista por defecto. Recuerda hasta 2000 carpetas; cuando se pasa, olvida las usadas hace más tiempo |
 | `favoritos.txt` | Los favoritos, una línea `nombre = ruta` por favorito; las carpetas de favoritos terminan en `:` y su contenido va con dos espacios. Se puede editar a mano: xdir lo relee al volver a la ventana |
 | `grupos.toml` | Los grupos guardados (layout, divisores y pestañas de cada panel). Se puede editar a mano |
