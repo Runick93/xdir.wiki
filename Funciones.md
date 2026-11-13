@@ -231,6 +231,21 @@ En las versiones con árbol (las publicadas lo traen; en la paleta figura como e
   estado (y la entrada del árbol) muestra el avance, un tilde verde al terminar o un aviso si hubo carpetas
   sin permiso. Pasá el mouse para ver el detalle.
 
+### Historial de crecimiento
+
+- Cada vez que xtree termina un análisis completo guarda una **foto** con el tamaño de las carpetas de los
+  dos primeros niveles y de las que pesan 100 MB o más. Guarda una por día el último mes y una por semana
+  hasta un año. No guarda para discos de red. El historial se arma solo cuando analizás.
+- La tarjeta de la carpeta elegida suma **7 · 30 · 90 días**, el cambio en ese período («+14,2 GB en 7
+  días»), un gráfico y **las 5 subcarpetas que más crecieron** (clic entra en esa carpeta; las nuevas dicen
+  «nueva»). Sin fotos dice «Sin historial todavía»; con una, «Primera foto».
+- En la tabla, una **▲** junto al tamaño marca las carpetas que crecieron mucho (al menos 100 MB y, además,
+  al menos 1 GB o un 25 %); el cartel dice cuánto.
+- Si una carpeta no se pudo leer en una foto y sí en otra (por ejemplo, el primer análisis en la Mac sin
+  «Acceso total al disco»), el cambio se muestra aproximado («≈ … aprox. (sin permiso)») y no lleva ▲.
+- Se apaga con «Guardar historial de tamaños» en Configuración ▸ xtree, donde también está «Borrar
+  historial». Se guarda en la carpeta `xtree-historial` junto a `config.toml`.
+
 ## Archivos
 
 - **Copiar, cortar, pegar, deshacer** con los atajos de siempre, arrastrando entre paneles o desde y hacia

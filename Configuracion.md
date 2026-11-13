@@ -85,7 +85,7 @@ líneas con error y claves que no conoce quedan como estaban. Lo que escribe la 
 - `[atajos]`: la línea del comando que cambiaste, con la lista completa de sus atajos (`id = ""` si le
   quitaste todos); al reasignar, también la del comando que perdió la tecla. Restablecer un comando borra
   su línea, y «Restablecer todos» borra todas las líneas activas de `[atajos]` (los comentarios quedan).
-- `[opciones]`: `animaciones`, `xtree_por_tipo`, `xtree_abrir` y `xtree_analizar_al_abrir`. Volver al valor de fábrica borra la línea.
+- `[opciones]`: `animaciones`, `xtree_por_tipo`, `xtree_abrir`, `xtree_analizar_al_abrir` y `xtree_historial`. Volver al valor de fábrica borra la línea.
 - Si un ejemplo comentado de la plantilla (`# clave = …`) está en la sección, la línea nueva va justo
   debajo; si no, al final de la sección.
 
@@ -166,6 +166,7 @@ Los de fábrica, que se usan cuando ninguna regla tuya coincide:
 | `xtree_por_tipo` | `true` o `false` | `false` | xtree arranca coloreando el mapa por tipo de archivo (lo mismo que el botón «Colores» o `Ctrl+T` / `⌘T` dentro de xtree) |
 | `xtree_abrir` | `"sistema"`, `"panel"` o `"ultimo"` | `"panel"` | Qué analiza xtree al abrirse: el disco del sistema, la carpeta del panel activo o lo último que analizó |
 | `xtree_analizar_al_abrir` | `true` o `false` | `false` | xtree analiza apenas se abre (apagado: espera a que toques Analizar o `F5`) |
+| `xtree_historial` | `true` o `false` | `true` | Guardar el historial de tamaños de xtree (carpeta `xtree-historial`) |
 
 ```toml
 [opciones]
