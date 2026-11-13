@@ -22,6 +22,12 @@ escribiendo en la paleta de comandos (`Ctrl+Shift+P` / `⇧⌘P`).
   la ventana. No cruza a otros discos, enlaces ni archivos solo en la nube: si dejó algo afuera, el total
   dice «al menos». En carpetas de red no calcula solo: tocá «calcular tamaño». Si algo cambia varios niveles
   adentro de una carpeta elegida, `F5` actualiza el total. Indica «(filtrado)» cuando hay filtros por columna.
+- **Indicador de actividad**: a la derecha de la barra de estado gira un círculo mientras xdir hace algo en
+  segundo plano (conectar, expulsar, calcular tamaños o sumas, comparar, buscar, leer una carpeta que tarda,
+  analizar con xtree cerrado). Al pasar el mouse dice qué está haciendo; si hay copias, un clic abre la
+  ventana de copia. Si lo único pendiente es una carpeta de red que no responde, muestra un aviso fijo.
+- **Carpetas que tardan**: si leer una carpeta (local, de red o comprimida) tarda más de medio segundo, la
+  lista muestra «Cargando…» encima de lo que ya llegó. La ventana nunca se traba mientras tanto.
 
 ## Pestañas
 
@@ -360,8 +366,12 @@ ventana propia de xdir (una ventana aparte, que no traba el resto: se sigue trab
   panel). En macOS también las carpetas de red.
 - Antes de expulsar, xdir suelta lo suyo en ese disco y las pestañas que estaban ahí pasan a «Este equipo».
   Si hay copias sobre el disco, pregunta si se cancelan.
-- Al terminar: «Se puede quitar "USB (E:)" con seguridad». Si está ocupado, dice qué programa lo usa
-  (cuando el sistema lo informa) con «Reintentar».
+- Mientras expulsa, la barra de estado dice «Expulsando "USB (E:)"…» (o «Esperando a que terminen N
+  operaciones…» si hay copias) y el ⏏ de ese disco gira y no se puede tocar de nuevo, en el árbol, Este
+  equipo, el panel de información y Configuración ▸ Red. Lo mismo al desconectar una carpeta de red.
+- Al terminar: «Se expulsó "USB (E:)": ya lo podés quitar». Si está ocupado, dice qué programa lo usa
+  (cuando el sistema lo informa) con «Reintentar». Si el sistema no responde en 60 s, avisa el error y el
+  ⏏ vuelve a funcionar.
 
 ## Panel de información
 
