@@ -64,7 +64,7 @@ secciones:
 | Atajos de teclado | Todos los comandos por grupo, para grabar, quitar, reasignar o restablecer atajos (ver [[Atajos de teclado\|Atajos-de-teclado]]) | `config.toml` `[atajos]` |
 | Red | Favoritos (nombre, dirección, orden), recientes, lo conectado ahora con ⏏, y dónde guarda el sistema las contraseñas | `red.toml` |
 | xtree | Colorear el mapa por tipo al abrir; disco que se analiza al abrir; las teclas de xtree (solo para ver) | `config.toml` `[opciones]` |
-| Avanzado | «Abrir config.toml», la carpeta de configuración con «Mostrar en el Finder / el Explorador», qué guarda cada archivo, y el modo portable | — |
+| Avanzado | Terminal por defecto (`config.toml` `terminal`), «Abrir config.toml», la carpeta de configuración con «Mostrar en el Finder / el Explorador», qué guarda cada archivo, y el modo portable | — |
 
 No hay botón «Guardar»: cada cambio se aplica al instante y se guarda solo. Si no se pudo escribir
 `config.toml`, la pestaña lo avisa.
@@ -85,7 +85,7 @@ líneas con error y claves que no conoce quedan como estaban. Lo que escribe la 
 - `[atajos]`: la línea del comando que cambiaste, con la lista completa de sus atajos (`id = ""` si le
   quitaste todos); al reasignar, también la del comando que perdió la tecla. Restablecer un comando borra
   su línea, y «Restablecer todos» borra todas las líneas activas de `[atajos]` (los comentarios quedan).
-- `[opciones]`: `animaciones`, `xtree_por_tipo`, `xtree_abrir`, `xtree_analizar_al_abrir` y `xtree_historial`. Volver al valor de fábrica borra la línea.
+- `[opciones]`: `animaciones`, `xtree_por_tipo`, `xtree_abrir`, `xtree_analizar_al_abrir`, `xtree_historial` y `terminal`. Volver al valor de fábrica borra la línea.
 - Si un ejemplo comentado de la plantilla (`# clave = …`) está en la sección, la línea nueva va justo
   debajo; si no, al final de la sección.
 
@@ -167,6 +167,8 @@ Los de fábrica, que se usan cuando ninguna regla tuya coincide:
 | `xtree_abrir` | `"sistema"`, `"panel"` o `"ultimo"` | `"panel"` | Qué analiza xtree al abrirse: el disco del sistema, la carpeta del panel activo o lo último que analizó |
 | `xtree_analizar_al_abrir` | `true` o `false` | `false` | xtree analiza apenas se abre (apagado: espera a que toques Analizar o `F5`) |
 | `xtree_historial` | `true` o `false` | `true` | Guardar el historial de tamaños de xtree (carpeta `xtree-historial`) |
+| `terminal` | clave entre comillas | sin poner: la primera | La terminal que abre «Abrir la terminal en la carpeta». Windows: `"powershell"`, `"cmd"`, `"wt"`, `"git_bash"`; macOS: `"terminal"`, `"iterm"`, `"ghostty"`, `"warp"`, `"wezterm"`, `"alacritty"`, `"kitty"`, `"hyper"`, `"tabby"`; Linux: `"sistema"`, `"gnome_terminal"`, `"konsole"`, `"xfce4_terminal"`, `"kitty"`, `"alacritty"`, `"wezterm"`, `"xterm"`; o `"propia"`. Si no está instalada, se usa la primera |
+| `terminal_propia` | texto entre comillas | sin poner | Una terminal que no se detecta sola: el programa (en macOS también una app, como `"Hyper"` o `"/Applications/Hyper.app"`). Se abre con la carpeta como carpeta de trabajo y va al final del menú de terminales |
 
 ```toml
 [opciones]
@@ -174,6 +176,7 @@ animaciones = false
 arbol_sigue_panel = false
 xtree_por_tipo = true
 xtree_abrir = "ultimo"
+terminal = "iterm"
 ```
 
 ## Otros archivos

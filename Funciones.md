@@ -482,10 +482,17 @@ ventana propia de xdir (una ventana aparte, que no traba el resto: se sigue trab
 
 ## Terminal en la carpeta
 
-- El botón de terminal del panel abre un menú con las consolas: en Windows, PowerShell (la 7 si está
-  instalada), CMD y Windows Terminal si la tenés; en macOS, Terminal e iTerm si la tenés.
-- También desde la paleta: «Abrir PowerShell en la carpeta» y «Abrir CMD en la carpeta» (en macOS,
-  «Abrir Terminal en la carpeta»).
+- El botón de terminal del panel abre un menú con las terminales instaladas:
+  - Windows: PowerShell (la 7 si está instalada), CMD, Windows Terminal y Git Bash si los tenés.
+  - macOS: Terminal, y si los tenés iTerm, Ghostty, Warp, WezTerm, Alacritty, kitty, Hyper y Tabby.
+  - Linux: todas las que estén en el PATH.
+- **Terminal por defecto**: «Abrir la terminal en la carpeta» (paleta, atajo propio) y «Abrir en la
+  terminal» del clic derecho sobre el fondo de la carpeta (macOS) abren la que elijas en Configuración ▸
+  Avanzado ▸ Terminal, o con clic derecho sobre una del menú → «Usar por defecto». En el menú, la elegida
+  dice «Por defecto». Si no elegís ninguna, es la primera.
+- Una terminal que no aparece sola se agrega con `terminal_propia` en `config.toml` (ver
+  [[Configuración|Configuracion]]).
+- «Abrir CMD en la carpeta» (solo Windows) sigue abriendo CMD.
 
 ## Apariencia
 

@@ -184,7 +184,7 @@ paneles; las demás cierran xtree para que se vea el efecto.
 | Acción | Windows y Linux | macOS |
 |---|---|---|
 | Paleta de comandos | `Ctrl+Shift+P` | `⇧⌘P` |
-| Abrir PowerShell en la carpeta (Mac: «Abrir Terminal en la carpeta») | — | — |
+| Abrir la terminal en la carpeta (la terminal por defecto) | — | — |
 | Abrir CMD en la carpeta (solo Windows) | — | (no existe) |
 | Abrir config.toml | — | — |
 | Configuración (la pestaña) | `Ctrl+,` | `⌘,` (también menú xdir → Configuración…) |
